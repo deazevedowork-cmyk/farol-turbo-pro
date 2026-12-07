@@ -58,9 +58,8 @@ section{padding-block:56px}
 .micro{font-size:.9rem;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.88rem;font-weight:500}
-.figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.figure svg{display:block;width:100%;height:auto}
-.figure figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
+.figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}
+.figure img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:8px}
 .lens{fill:var(--lens);stroke:var(--line);stroke-width:2}
 .refl{fill:var(--reflector)} .bulb{fill:var(--bulb)} .haze{fill:var(--haze)}
 .svgtxt{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.12em;fill:var(--ink)}
@@ -118,6 +117,7 @@ footer p+p{margin-top:8px}
   body{padding-bottom:0}
   .sticky{display:none}
   .hero-grid{grid-template-columns:1.1fr .9fr;gap:48px}
+  .figure{padding:16px}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
   .grid.c2,.two{grid-template-columns:repeat(2,1fr)}
   .offer{grid-template-columns:1.2fr .8fr;align-items:center;padding:32px}
@@ -143,17 +143,7 @@ footer p+p{margin-top:8px}
     <ul class="chips"><li>22 videoaulas</li><li>Ebook completo</li><li>Checklist de 12 etapas</li><li>2 planilhas</li></ul>
   </div>
   <figure class="figure">
-    <svg viewBox="0 0 360 230" role="img" aria-label="Ilustração de um farol: lado esquerdo com lente oxidada, lado direito com lente transparente">
-      <defs><clipPath id="hl"><path d="M20 115C20 55 90 22 180 22s160 33 160 93-70 93-160 93S20 175 20 115Z"/></clipPath></defs>
-      <path class="lens" d="M20 115C20 55 90 22 180 22s160 33 160 93-70 93-160 93S20 175 20 115Z"/>
-      <ellipse class="refl" cx="120" cy="115" rx="66" ry="58"/><circle class="bulb" cx="120" cy="115" r="30"/>
-      <ellipse class="refl" cx="250" cy="115" rx="52" ry="50"/><circle class="bulb" cx="250" cy="115" r="22"/>
-      <rect class="haze" x="0" y="0" width="180" height="230" clip-path="url(#hl)"/>
-      <line class="divline" x1="180" y1="14" x2="180" y2="216"/>
-      <text class="svgtxt" x="100" y="224" text-anchor="middle">OXIDADO</text>
-      <text class="svgtxt" x="260" y="224" text-anchor="middle">RESTAURADO</text>
-    </svg>
-    <figcaption>Ilustração do que o treinamento ensina a corrigir. Não é foto de aluno.</figcaption>
+    <img src="/imagens/Antes%20e%20Depois_%20Restaurac%CC%A7a%CC%83o%20do%20Farol.png" alt="Antes e depois da restauração de um farol automotivo" width="1600" height="900" fetchpriority="high">
   </figure>
 </div></section>
 
