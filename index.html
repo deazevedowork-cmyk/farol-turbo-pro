@@ -40,12 +40,7 @@ section{padding-block:56px}
 .lead{color:var(--muted);font-size:1.08rem;max-width:60ch}
 .stack{display:flex;flex-direction:column;gap:18px}
 
-/* Barra de rascunho */
-.draft{background:#1b2226;color:#EEF1EF;font-size:14px}
-.draft .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:10px}
-.draft button{font:inherit;background:transparent;color:inherit;border:1px solid #5b6a70;border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
-.draft button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-body.hide-ph .ph{display:none}
+/* Barra de rascunho */ 
 .ph{border:1.5px dashed var(--ph);background:var(--ph-bg);color:var(--ph);border-radius:8px;padding:14px 16px;font-size:.95rem}
 .ph b{font-weight:600}
 
@@ -133,10 +128,6 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 
-<div class="draft"><div class="wrap">
-  <span><b>Rascunho do projeto.</b> Os blocos tracejados precisam de material real antes de publicar. Nada aqui foi inventado.</span>
-  <button type="button" id="hide-ph">Ocultar marcações</button>
-</div></div>
 
 <div class="notice"><div class="wrap">Acesso imediato após a confirmação do pagamento · Garantia de 7 dias</div></div>
 
@@ -318,9 +309,5 @@ footer p+p{margin-top:8px}
   <a class="btn" href="https://pay.cakto.com.br/3br6uum_1309312">Quero acessar</a>
 </div>
 
-<script>
-var hb=document.getElementById('hide-ph');
-hb.addEventListener('click',function(){var h=document.body.classList.toggle('hide-ph');hb.textContent=h?'Mostrar marcações':'Ocultar marcações';});
-</script>
 </body>
 </html>
