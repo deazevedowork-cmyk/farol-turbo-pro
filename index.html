@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 /* Conceito: página mobile first de oficina de estética automotiva. Fundo neutro frio, tipografia condensada de placa/sinalização,
-   âmbar só para o farol oxidado (problema) e verde do checkout Cakto no botão para manter continuidade. Uma coluna, texto à esquerda. */
+   âmbar só para o farol oxidado (problema) e verde do checkout no botão para manter continuidade. */
 :root{
   --bg:#F2F3EF; --bg2:#E7EAE4; --ink:#12171A; --muted:#4C5A60; --line:#CBD1CB; --card:#FFFFFF;
   --accent:#0B6B55; --accent-ink:#FFFFFF; --amber:#9A6200; --haze:rgba(214,160,30,.55);
@@ -23,114 +23,62 @@
   --bg:#0F1417; --bg2:#151C20; --ink:#EEF1EF; --muted:#A2B0B6; --line:#2B363B; --card:#182025;
   --accent:#2FC29A; --accent-ink:#06241C; --amber:#E3A93A; --haze:rgba(227,169,58,.5);
   --lens:#2A363C; --reflector:#46565E; --bulb:#E8EEF0; --ph:#E3A93A; --ph-bg:rgba(227,169,58,.1); color-scheme:dark}
-
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
-  padding-bottom:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;padding-bottom:84px}
 h1,h2,h3{font-family:var(--f-display);line-height:1.04;margin:0;text-wrap:balance;letter-spacing:.005em}
 h1{font-size:clamp(2.3rem,7.4vw,3.9rem);font-weight:700;text-transform:uppercase}
 h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;text-transform:uppercase}
 h3{font-size:1.35rem;font-weight:600}
-p{margin:0}
-a{color:inherit}
+p{margin:0} a{color:inherit}
 .wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-section{padding-block:56px}
-.band{background:var(--bg2)}
+section{padding-block:56px}.band{background:var(--bg2)}
 .eyebrow{font-family:var(--f-display);font-weight:600;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .lead{color:var(--muted);font-size:1.08rem;max-width:60ch}
 .stack{display:flex;flex-direction:column;gap:18px}
-
-/* Barra de rascunho */ 
-.ph{border:1.5px dashed var(--ph);background:var(--ph-bg);color:var(--ph);border-radius:8px;padding:14px 16px;font-size:.95rem}
-.ph b{font-weight:600}
-
-/* Aviso */
-.notice{background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.95rem;text-align:center}
-.notice .wrap{padding-block:9px}
-
-/* Hero */
-.hero{padding-block:40px 56px}
-.hero-grid{display:grid;gap:32px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-ink);
-  font-family:var(--f-display);font-weight:700;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
-  padding:16px 28px;border-radius:10px;min-height:56px;text-align:center}
-.btn:hover{filter:brightness(1.08)}
-.micro{font-size:.9rem;color:var(--muted)}
+.ph{border:1.5px dashed var(--ph);background:var(--ph-bg);color:var(--ph);border-radius:8px;padding:14px 16px;font-size:.95rem}.ph b{font-weight:600}
+.notice{background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.95rem;text-align:center}.notice .wrap{padding-block:9px}
+.hero{padding-block:40px 56px}.hero-grid{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-family:var(--f-display);font-weight:700;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:16px 28px;border-radius:10px;min-height:56px;text-align:center}
+.btn:hover{filter:brightness(1.08)}.micro{font-size:.9rem;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.88rem;font-weight:500}
 .figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}
 .figure img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:8px}
-.lens{fill:var(--lens);stroke:var(--line);stroke-width:2}
-.refl{fill:var(--reflector)} .bulb{fill:var(--bulb)} .haze{fill:var(--haze)}
+.lens{fill:var(--lens);stroke:var(--line);stroke-width:2}.refl{fill:var(--reflector)} .bulb{fill:var(--bulb)} .haze{fill:var(--haze)}
 .svgtxt{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.12em;fill:var(--ink)}
 .divline{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 5;opacity:.5}
-
-/* Listas e cards */
 .defects{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .defects li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);background:var(--card);border-radius:10px}
 .defects .x{flex:none;width:24px;height:24px;border-radius:50%;background:var(--amber);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.9rem;line-height:1}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .steps li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:1.7rem;line-height:1;color:var(--accent);border:2px solid var(--accent);border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
-.steps strong{display:block;font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:.01em}
-.steps span{color:var(--muted);font-size:.96rem}
-.grid{display:grid;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-.card h3{margin-bottom:6px}
-.card p{color:var(--muted);font-size:.96rem}
+.steps strong{display:block;font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:.01em}.steps span{color:var(--muted);font-size:.96rem}
+.grid{display:grid;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.card h3{margin-bottom:6px}.card p{color:var(--muted);font-size:.96rem}
 .tag{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.check li{padding-left:28px;position:relative}
-.check li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+.check li{padding-left:28px;position:relative}.check li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
 .check.no li::before{border:0;transform:none;content:"×";left:4px;top:-.1em;font-size:1.4rem;color:var(--amber);width:auto;height:auto;font-weight:700}
-.two{display:grid;gap:14px}
-.choice{border-radius:12px;padding:20px;border:1px solid var(--line);background:var(--card)}
-.choice.new{border:2px solid var(--accent)}
+.two{display:grid;gap:14px}.choice{border-radius:12px;padding:20px;border:1px solid var(--line);background:var(--card)}.choice.new{border:2px solid var(--accent)}
 .choice h3{margin-bottom:8px}
-
-/* Oferta */
 .offer{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:24px;display:grid;gap:18px}
 .price{font-family:var(--f-display);font-weight:700;font-size:clamp(3rem,12vw,4.6rem);line-height:1;color:var(--ink)}
 .price small{font-size:1.2rem;font-weight:600;color:var(--muted);margin-right:6px}
-
-/* FAQ */
-details{border:1px solid var(--line);background:var(--card);border-radius:10px}
-details+details{margin-top:10px}
+details{border:1px solid var(--line);background:var(--card);border-radius:10px}details+details{margin-top:10px}
 summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px;min-height:52px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--f-display);font-size:1.6rem;color:var(--accent);line-height:1}
-details[open] summary::after{content:"–"}
-details p{padding:0 18px 18px;color:var(--muted)}
-
-footer{padding-block:36px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
-footer p+p{margin-top:8px}
-
-/* Barra fixa mobile */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);
-  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
-  display:flex;gap:12px;align-items:center;justify-content:space-between}
-.sticky .p{font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1}
-.sticky .p small{display:block;font-family:var(--f-body);font-weight:500;font-size:.75rem;color:var(--muted)}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-family:var(--f-display);font-size:1.6rem;color:var(--accent);line-height:1}
+details[open] summary::after{content:"–"}details p{padding:0 18px 18px;color:var(--muted)}
+footer{padding-block:36px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}footer p+p{margin-top:8px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:center;justify-content:space-between}
+.sticky .p{font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1}.sticky .p small{display:block;font-family:var(--f-body);font-weight:500;font-size:.75rem;color:var(--muted)}
 .sticky .btn{padding:12px 18px;font-size:1.1rem;min-height:48px}
-
-@media (min-width:760px){
-  body{padding-bottom:0}
-  .sticky{display:none}
-  .hero-grid{grid-template-columns:1.1fr .9fr;gap:48px}
-  .figure{padding:16px}
-  .grid.c3{grid-template-columns:repeat(3,1fr)}
-  .grid.c2,.two{grid-template-columns:repeat(2,1fr)}
-  .offer{grid-template-columns:1.2fr .8fr;align-items:center;padding:32px}
-  section{padding-block:72px}
-}
+@media (min-width:760px){body{padding-bottom:0}.sticky{display:none}.figure{padding:16px}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2,.two{grid-template-columns:repeat(2,1fr)}.offer{grid-template-columns:1.2fr .8fr;align-items:center;padding:32px}section{padding-block:72px}}
 @media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
 </style>
 </head>
 <body>
-
-
 <div class="notice"><div class="wrap">Acesso imediato após a confirmação do pagamento · Garantia de 7 dias</div></div>
-
 <main>
 <!-- 1. TOPO -->
 <section class="hero"><div class="wrap hero-grid">
@@ -138,145 +86,70 @@ footer p+p{margin-top:8px}
     <p class="eyebrow">Treinamento completo · 22 videoaulas · acesso vitalício</p>
     <h1>Aprenda a restaurar faróis amarelados do zero, passo a passo</h1>
     <p class="lead">Um treinamento organizado para você entender o processo, escolher os materiais certos, calcular o custo de cada serviço e se preparar para oferecê-lo a clientes.</p>
+    <figure class="figure">
+      <img src="/imagens/Antes%20e%20Depois_%20Restaurac%CC%A7a%CC%83o%20do%20Farol.png" alt="Antes e depois da restauração de um farol automotivo" width="1600" height="900" fetchpriority="high">
+    </figure>
     <div><a class="btn" href="https://pay.cakto.com.br/3br6uum_1309312">Quero acessar o Farol Turbo Pro</a></div>
     <p class="micro">R$ 19,90 à vista · Pix ou cartão · você recebe o acesso por e-mail e WhatsApp</p>
     <ul class="chips"><li>22 videoaulas</li><li>Ebook completo</li><li>Checklist de 12 etapas</li><li>2 planilhas</li></ul>
   </div>
-  <figure class="figure">
-    <img src="/imagens/Antes%20e%20Depois_%20Restaurac%CC%A7a%CC%83o%20do%20Farol.png" alt="Antes e depois da restauração de um farol automotivo" width="1600" height="900" fetchpriority="high">
-  </figure>
 </div></section>
-
 <!-- 2. PROVA VISUAL -->
 <section class="band"><div class="wrap stack">
-  <p class="eyebrow">Veja o processo</p>
-  <h2>Um farol de verdade, do começo ao fim</h2>
+  <p class="eyebrow">Veja o processo</p><h2>Um farol de verdade, do começo ao fim</h2>
   <p class="lead">Mostre um caso real: o mesmo farol antes e depois, sem filtro, identificado como um caso específico. O resultado varia conforme o estado de cada farol e a execução.</p>
   <div class="ph"><b>[INSERIR PROVA REAL: vídeo curto ou fotos do mesmo farol antes e depois]</b> Use material próprio. Sem filtro, sem edição de cor, e legenda "caso específico".</div>
 </div></section>
-
 <!-- 3. PROBLEMA -->
 <section><div class="wrap stack">
-  <p class="eyebrow">Você se identifica?</p>
-  <h2>Quer aprender a restaurar faróis, mas não sabe por onde começar?</h2>
+  <p class="eyebrow">Você se identifica?</p><h2>Quer aprender a restaurar faróis, mas não sabe por onde começar?</h2>
   <p class="lead">Isso acontece porque aprender por vídeos soltos deixa o processo sem sequência. Fica difícil saber qual material usar, quanto gastar e como se preparar para atender o primeiro cliente.</p>
-  <ul class="defects">
-    <li><span class="x">×</span>Conteúdo espalhado em várias fontes</li>
-    <li><span class="x">×</span>Nenhuma sequência clara de aprendizado</li>
-    <li><span class="x">×</span>Dúvidas sobre materiais, ferramentas e etapas</li>
-    <li><span class="x">×</span>Pouco apoio para calcular custos e divulgar o serviço</li>
-  </ul>
+  <ul class="defects"><li><span class="x">×</span>Conteúdo espalhado em várias fontes</li><li><span class="x">×</span>Nenhuma sequência clara de aprendizado</li><li><span class="x">×</span>Dúvidas sobre materiais, ferramentas e etapas</li><li><span class="x">×</span>Pouco apoio para calcular custos e divulgar o serviço</li></ul>
 </div></section>
-
 <!-- 4. NOVO JEITO -->
 <section class="band"><div class="wrap stack">
-  <p class="eyebrow">O novo jeito</p>
-  <h2>Farol Turbo Pro: o processo inteiro, em ordem</h2>
+  <p class="eyebrow">O novo jeito</p><h2>Farol Turbo Pro: o processo inteiro, em ordem</h2>
   <p class="lead">É só acessar a plataforma, seguir as aulas na sequência e usar o checklist de 12 etapas enquanto você trabalha.</p>
-  <ol class="steps">
-    <li><div><strong>Avaliar o farol</strong><span>Entender o que dá para recuperar antes de começar.</span></div></li>
-    <li><div><strong>Lixar</strong><span>A sequência certa, sem pular etapa.</span></div></li>
-    <li><div><strong>Polir e vaporizar</strong><span>Devolver a transparência da lente.</span></div></li>
-    <li><div><strong>Proteger contra UV</strong><span>Para o resultado durar mais.</span></div></li>
-    <li><div><strong>Calcular, precificar e divulgar</strong><span>Planilha de custo por serviço e materiais de prospecção.</span></div></li>
-  </ol>
+  <ol class="steps"><li><div><strong>Avaliar o farol</strong><span>Entender o que dá para recuperar antes de começar.</span></div></li><li><div><strong>Lixar</strong><span>A sequência certa, sem pular etapa.</span></div></li><li><div><strong>Polir e vaporizar</strong><span>Devolver a transparência da lente.</span></div></li><li><div><strong>Proteger contra UV</strong><span>Para o resultado durar mais.</span></div></li><li><div><strong>Calcular, precificar e divulgar</strong><span>Planilha de custo por serviço e materiais de prospecção.</span></div></li></ol>
 </div></section>
-
 <!-- 5. POR DENTRO -->
 <section><div class="wrap stack">
-  <p class="eyebrow">O treinamento por dentro</p>
-  <h2>O que você recebe</h2>
-  <div class="grid c3">
-    <div class="card"><span class="tag">Aulas</span><h3>22 videoaulas</h3><p>O passo a passo da restauração, do diagnóstico à proteção final.</p></div>
-    <div class="card"><span class="tag">Consulta</span><h3>Ebook Farol Turbo Pro</h3><p>Para revisar o processo e consultar quando precisar.</p></div>
-    <div class="card"><span class="tag">Na bancada</span><h3>Checklist de 12 etapas</h3><p>Para não esquecer nada durante o serviço.</p></div>
-    <div class="card"><span class="tag">Dinheiro</span><h3>Planilha de custo por serviço</h3><p>Calcule o que cada restauração custa antes de cobrar.</p></div>
-    <div class="card"><span class="tag">Clientes</span><h3>Planilha de prospecção</h3><p>Organize contatos e acompanhe cada oportunidade.</p></div>
-    <div class="card"><span class="tag">Acesso</span><h3>Vitalício</h3><p>Estude no seu ritmo, pelo celular ou computador.</p></div>
-  </div>
+  <p class="eyebrow">O treinamento por dentro</p><h2>O que você recebe</h2>
+  <div class="grid c3"><div class="card"><span class="tag">Aulas</span><h3>22 videoaulas</h3><p>O passo a passo da restauração, do diagnóstico à proteção final.</p></div><div class="card"><span class="tag">Consulta</span><h3>Ebook Farol Turbo Pro</h3><p>Para revisar o processo e consultar quando precisar.</p></div><div class="card"><span class="tag">Na bancada</span><h3>Checklist de 12 etapas</h3><p>Para não esquecer nada durante o serviço.</p></div><div class="card"><span class="tag">Dinheiro</span><h3>Planilha de custo por serviço</h3><p>Calcule o que cada restauração custa antes de cobrar.</p></div><div class="card"><span class="tag">Clientes</span><h3>Planilha de prospecção</h3><p>Organize contatos e acompanhe cada oportunidade.</p></div><div class="card"><span class="tag">Acesso</span><h3>Vitalício</h3><p>Estude no seu ritmo, pelo celular ou computador.</p></div></div>
   <div class="ph"><b>[INSERIR: capturas reais de tela da plataforma e das aulas]</b> Mostre só o que realmente é entregue.</div>
 </div></section>
-
 <!-- 6. BÔNUS -->
 <section class="band"><div class="wrap stack">
-  <p class="eyebrow">Bônus</p>
-  <h2>Para começar a divulgar</h2>
-  <div class="grid c2">
-    <div class="card"><h3>WhatsApp que Vende</h3><p>33 mensagens prontas para conversar com possíveis clientes.</p></div>
-    <div class="card"><h3>Kit Primeiros 10 Clientes</h3><p>Um roteiro de ações para buscar os primeiros atendimentos.</p></div>
-  </div>
+  <p class="eyebrow">Bônus</p><h2>Para começar a divulgar</h2>
+  <div class="grid c2"><div class="card"><h3>WhatsApp que Vende</h3><p>33 mensagens prontas para conversar com possíveis clientes.</p></div><div class="card"><h3>Kit Primeiros 10 Clientes</h3><p>Um roteiro de ações para buscar os primeiros atendimentos.</p></div></div>
   <div class="ph"><b>[DEFINIR: valor real de cada item]</b> Só mostre preço riscado e soma depois de definir um único valor de referência, o mesmo na página e no checkout.</div>
 </div></section>
-
 <!-- 7. DEPOIMENTOS -->
-<section><div class="wrap stack">
-  <p class="eyebrow">Quem já estudou</p>
-  <h2>Resultados de alunos</h2>
-  <div class="ph"><b>[INSERIR PROVA REAL: depoimentos autênticos]</b> Prints de conversa, nome e foto do farol feito pelo aluno, com autorização. Se ainda não existirem, não publique este bloco.</div>
-</div></section>
-
+<section><div class="wrap stack"><p class="eyebrow">Quem já estudou</p><h2>Resultados de alunos</h2><div class="ph"><b>[INSERIR PROVA REAL: depoimentos autênticos]</b> Prints de conversa, nome e foto do farol feito pelo aluno, com autorização. Se ainda não existirem, não publique este bloco.</div></div></section>
 <!-- 8. AUTORIDADE -->
-<section class="band"><div class="wrap stack">
-  <p class="eyebrow">Quem ensina</p>
-  <h2>Por que confiar</h2>
-  <div class="ph"><b>[INSERIR PROVA REAL: nome do instrutor, experiência comprovável, trabalhos realizados]</b> Curto, perto do fim, só com dados verdadeiros.</div>
-</div></section>
-
+<section class="band"><div class="wrap stack"><p class="eyebrow">Quem ensina</p><h2>Por que confiar</h2><div class="ph"><b>[INSERIR PROVA REAL: nome do instrutor, experiência comprovável, trabalhos realizados]</b> Curto, perto do fim, só com dados verdadeiros.</div></div></section>
 <!-- 9. PARA QUEM É -->
 <section><div class="wrap stack">
-  <p class="eyebrow">Para quem é</p>
-  <h2>Veja se faz sentido para você</h2>
-  <div class="two">
-    <div class="card"><h3>É para você se</h3><ul class="check">
-      <li>É iniciante e quer aprender restauração de faróis</li>
-      <li>Trabalha com estética automotiva e quer incluir esse serviço</li>
-      <li>Quer desenvolver uma habilidade prática</li></ul></div>
-    <div class="card"><h3>Não é para você se</h3><ul class="check no">
-      <li>Procura renda garantida ou resultado automático</li>
-      <li>Não pretende estudar nem praticar</li>
-      <li>Espera que o curso substitua a prática e a avaliação de cada farol</li></ul></div>
-  </div>
+  <p class="eyebrow">Para quem é</p><h2>Veja se faz sentido para você</h2>
+  <div class="two"><div class="card"><h3>É para você se</h3><ul class="check"><li>É iniciante e quer aprender restauração de faróis</li><li>Trabalha com estética automotiva e quer incluir esse serviço</li><li>Quer desenvolver uma habilidade prática</li></ul></div><div class="card"><h3>Não é para você se</h3><ul class="check no"><li>Procura renda garantida ou resultado automático</li><li>Não pretende estudar nem praticar</li><li>Espera que o curso substitua a prática e a avaliação de cada farol</li></ul></div></div>
 </div></section>
-
 <!-- 10. DUAS ESCOLHAS -->
-<section class="band"><div class="wrap stack">
-  <h2>Duas formas de seguir daqui</h2>
-  <div class="two">
-    <div class="choice"><h3>Continuar como está</h3><p class="lead">Juntar vídeos soltos, testar produtos por conta própria e organizar sozinho técnica, materiais e custos.</p></div>
-    <div class="choice new"><h3>Seguir o Farol Turbo Pro</h3><p class="lead">Ver as 22 aulas em sequência e usar o checklist e as planilhas para estudar o processo de forma organizada.</p></div>
-  </div>
-</div></section>
-
+<section class="band"><div class="wrap stack"><h2>Duas formas de seguir daqui</h2><div class="two"><div class="choice"><h3>Continuar como está</h3><p class="lead">Juntar vídeos soltos, testar produtos por conta própria e organizar sozinho técnica, materiais e custos.</p></div><div class="choice new"><h3>Seguir o Farol Turbo Pro</h3><p class="lead">Ver as 22 aulas em sequência e usar o checklist e as planilhas para estudar o processo de forma organizada.</p></div></div></div></section>
 <!-- 11. OFERTA -->
-<section id="oferta"><div class="wrap">
-  <div class="offer">
-    <div class="stack">
-      <p class="eyebrow">Oferta</p>
-      <h2>Farol Turbo Pro completo</h2>
-      <ul class="check">
-        <li>22 videoaulas passo a passo</li>
-        <li>Ebook, checklist de 12 etapas e 2 planilhas</li>
-        <li>Bônus: WhatsApp que Vende e Kit Primeiros 10 Clientes</li>
-        <li>Acesso vitalício</li>
-        <li>7 dias de garantia</li>
-      </ul>
-      <div class="ph"><b>[CONFIRMAR NA CAKTO]</b> Termos da garantia e valor do parcelamento no cartão (4x de R$ 5,63 soma mais que o preço à vista).</div>
-    </div>
-    <div class="stack">
-      <div class="price"><small>R$</small>19,90</div>
-      <p class="micro">à vista no Pix, ou parcelado no cartão (valor exato no checkout)</p>
-      <a class="btn" href="https://pay.cakto.com.br/3br6uum_1309312">Quero acessar o Farol Turbo Pro</a>
-      <p class="micro"><b>Como recebo?</b> 1) Preencha seus dados. 2) Finalize o pagamento. 3) Receba as instruções de acesso por e-mail e WhatsApp.</p>
-    </div>
+<section id="oferta"><div class="wrap"><div class="offer">
+  <div class="stack"><p class="eyebrow">Oferta</p><h2>Farol Turbo Pro completo</h2>
+    <ul class="check"><li>22 videoaulas passo a passo</li><li>Ebook, checklist de 12 etapas e 2 planilhas</li><li>Bônus: WhatsApp que Vende e Kit Primeiros 10 Clientes</li><li>Acesso vitalício</li><li>7 dias de garantia</li></ul>
+    <div class="ph"><b>[CONFIRMAR NA CAKTO]</b> Termos da garantia e valor do parcelamento no cartão (4x de R$ 5,63 soma mais que o preço à vista).</div>
   </div>
-</div></section>
-
+  <div class="stack"><div class="price"><small>R$</small>19,90</div><p class="micro">à vista no Pix, ou parcelado no cartão (valor exato no checkout)</p>
+    <a class="btn" href="https://pay.cakto.com.br/3br6uum_1309312">Quero acessar o Farol Turbo Pro</a>
+    <p class="micro"><b>Como recebo?</b> 1) Preencha seus dados. 2) Finalize o pagamento. 3) Receba as instruções de acesso por e-mail e WhatsApp.</p>
+  </div>
+</div></div></section>
 <!-- 12. FAQ -->
 <section class="band"><div class="wrap stack">
-  <p class="eyebrow">Perguntas frequentes</p>
-  <h2>Antes de comprar</h2>
-  <div>
-    <details><summary>O que está incluso?</summary><p>22 videoaulas, ebook, checklist de 12 etapas, planilha de custo por serviço, planilha de prospecção e os bônus descritos acima.</p></details>
+  <p class="eyebrow">Perguntas frequentes</p><h2>Antes de comprar</h2>
+  <div><details><summary>O que está incluso?</summary><p>22 videoaulas, ebook, checklist de 12 etapas, planilha de custo por serviço, planilha de prospecção e os bônus descritos acima.</p></details>
     <details><summary>Preciso ter experiência?</summary><p>O treinamento é pensado também para iniciantes, mas exige estudo e prática.</p></details>
     <details><summary>Funciona para mim?</summary><p>Se você está no perfil descrito em "Para quem é", sim, como material de estudo. O resultado em cada farol depende do estado dele e da sua execução.</p></details>
     <details><summary>Como recebo o acesso?</summary><p>Depois da confirmação do pagamento, as instruções chegam por e-mail e WhatsApp.</p></details>
@@ -287,17 +160,7 @@ footer p+p{margin-top:8px}
   <div><a class="btn" href="https://pay.cakto.com.br/3br6uum_1309312">Quero acessar o Farol Turbo Pro</a></div>
 </div></section>
 </main>
-
-<footer><div class="wrap">
-  <p>Produto 100% digital. Os resultados dependem de prática, execução, demanda e divulgação. Não garantimos renda.</p>
-  <p>Este site não é afiliado ao Facebook nem ao Meta. Pagamento processado pela Cakto.</p>
-  <p>© 2026 Farol Turbo Pro</p>
-</div></footer>
-
-<div class="sticky" role="region" aria-label="Comprar">
-  <div class="p"><small>à vista no Pix</small>R$ 19,90</div>
-  <a class="btn" href="https://pay.cakto.com.br/3br6uum_1309312">Quero acessar</a>
-</div>
-
+<footer><div class="wrap"><p>Produto 100% digital. Os resultados dependem de prática, execução, demanda e divulgação. Não garantimos renda.</p><p>Este site não é afiliado ao Facebook nem ao Meta. Pagamento processado pela Cakto.</p><p>© 2026 Farol Turbo Pro</p></div></footer>
+<div class="sticky" role="region" aria-label="Comprar"><div class="p"><small>à vista no Pix</small>R$ 19,90</div><a class="btn" href="https://pay.cakto.com.br/3br6uum_1309312">Quero acessar</a></div>
 </body>
 </html>
