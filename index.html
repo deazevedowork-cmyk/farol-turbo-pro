@@ -58,6 +58,12 @@ section{padding-block:56px}.band{background:var(--bg2)}
 .steps strong{display:block;font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:.01em}.steps span{color:var(--muted);font-size:.96rem}
 .grid{display:grid;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
 .card h3{margin-bottom:6px}.card p{color:var(--muted);font-size:.96rem}
+.bonus-grid{grid-template-columns:1fr}
+.bonus-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px}
+.bonus-card img{display:block;width:100%;max-width:260px;height:230px;object-fit:contain;object-position:center;margin:0 auto 14px}
+.bonus-card h3{width:100%;margin-bottom:6px}
+.bonus-card p{width:100%;margin:0}
+@media(min-width:760px){.bonus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bonus-card img{height:260px;max-width:280px}}
 .tag{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .check li{padding-left:28px;position:relative}.check li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
@@ -173,12 +179,12 @@ footer{padding-block:36px;color:var(--muted);font-size:.85rem;border-top:1px sol
 <!-- 6. BÔNUS -->
 <section class="band"><div class="wrap stack">
   <p class="eyebrow">Bônus</p><h2>Para começar a divulgar</h2>
-  <div class="grid c2">
-    <div class="card">
+  <div class="grid c2 bonus-grid">
+    <div class="card bonus-card">
       <img src="https://raw.githubusercontent.com/deazevedowork-cmyk/farol-turbo-pro/main/public/imagens/04-whatsapp-capa.png" alt="Bônus WhatsApp que Vende" loading="lazy" decoding="async">
       <h3>WhatsApp que Vende</h3><p>33 mensagens prontas para conversar com possíveis clientes.</p>
     </div>
-    <div class="card">
+    <div class="card bonus-card">
       <img src="https://raw.githubusercontent.com/deazevedowork-cmyk/farol-turbo-pro/main/public/imagens/05-clientes-capa.png" alt="Kit Primeiros 10 Clientes" loading="lazy" decoding="async">
       <h3>Kit Primeiros 10 Clientes</h3><p>Um roteiro de ações para buscar os primeiros atendimentos.</p>
     </div>
